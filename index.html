@@ -104,31 +104,35 @@ a{color:#000000}a:hover{color:#444444}
 <div style="display: flex; gap: 16px"><span style="flex: 0 0 32px; font-weight: 600">3</span><span>En 15 minutos te enseñamos el resultado y cuánto se pierde al mes con tus números. Te lo quedas, contrates o no.</span></div>
 </div>
 </div>
-<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 16px; padding: 32px; border-radius: 24px; border: 2px solid #000000">
+<form id="lead-form" novalidate style="position: relative; flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 16px; padding: 32px; border-radius: 24px; border: 2px solid #000000">
 <span style="font-size: 20px; font-weight: 600">Pide la auditoría de tu clínica</span>
 <div style="display: flex; flex-direction: column; gap: 8px">
 <label for="v5-biz" style="font-size: 15px; font-weight: 500">Nombre de la clínica</label>
-<input id="v5-biz" type="text" style="box-sizing: border-box; width: 100%; min-height: 56px; padding: 0 18px; border: 1px solid #000000; border-radius: 14px; font-family: inherit; font-size: 18px">
+<input id="v5-biz" name="biz" type="text" required maxlength="120" autocomplete="organization" style="box-sizing: border-box; width: 100%; min-height: 56px; padding: 0 18px; border: 1px solid #000000; border-radius: 14px; font-family: inherit; font-size: 18px">
 </div>
 <div style="display: flex; flex-direction: column; gap: 8px">
 <label for="v5-phone" style="font-size: 15px; font-weight: 500">Tu número de WhatsApp</label>
-<input id="v5-phone" type="tel" style="box-sizing: border-box; width: 100%; min-height: 56px; padding: 0 18px; border: 1px solid #000000; border-radius: 14px; font-family: inherit; font-size: 18px">
+<input id="v5-phone" name="phone" type="tel" required maxlength="20" autocomplete="tel" inputmode="tel" placeholder="600 123 456" style="box-sizing: border-box; width: 100%; min-height: 56px; padding: 0 18px; border: 1px solid #000000; border-radius: 14px; font-family: inherit; font-size: 18px">
 </div>
 <div style="display: flex; flex-direction: column; gap: 8px">
 <label for="v5-volume" style="font-size: 15px; font-weight: 500">¿Cuántas citas tenéis al mes?</label>
-<select id="v5-volume" style="box-sizing: border-box; width: 100%; min-height: 56px; padding: 0 14px; border: 1px solid #000000; border-radius: 14px; background: #FFFFFF; font-family: inherit; font-size: 18px">
+<select id="v5-volume" name="volume" required style="box-sizing: border-box; width: 100%; min-height: 56px; padding: 0 14px; border: 1px solid #000000; border-radius: 14px; background: #FFFFFF; font-family: inherit; font-size: 18px">
 <option>Menos de 100</option>
 <option>Entre 100 y 300</option>
 <option>Más de 300</option>
 </select>
 </div>
 <div style="display: flex; gap: 12px; align-items: flex-start">
-<input id="v5-consent" type="checkbox" style="width: 22px; height: 22px; margin: 2px 0 0; flex: 0 0 auto">
-<label for="v5-consent" style="font-size: 14px; color: #333333; line-height: 1.45">He leído la <a href="#top">política de privacidad</a> y acepto que me escribáis por WhatsApp sobre la auditoría.</label>
+<input id="v5-consent" name="consent" value="yes" type="checkbox" required style="width: 22px; height: 22px; margin: 2px 0 0; flex: 0 0 auto">
+<label for="v5-consent" style="font-size: 14px; color: #333333; line-height: 1.45">He leído la <a href="privacidad.html" target="_blank" rel="noopener">política de privacidad</a> y acepto que me escribáis por WhatsApp sobre la auditoría.</label>
 </div>
-<button type="button" style="min-height: 56px; border: 0; border-radius: 999px; background: #000000; color: #FFFFFF; font-family: inherit; font-size: 18px; font-weight: 600; cursor: pointer">Quiero mi auditoría gratis</button>
-<span style="font-size: 14px; color: #444444">Te escribimos en menos de 1 minuto para concretar.</span>
+<div aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden">
+<label for="lf-website">No rellenes este campo</label>
+<input id="lf-website" name="website" type="text" tabindex="-1" autocomplete="off">
 </div>
+<button id="lf-submit" type="submit" style="min-height: 56px; border: 0; border-radius: 999px; background: #000000; color: #FFFFFF; font-family: inherit; font-size: 18px; font-weight: 600; cursor: pointer">Quiero mi auditoría gratis</button>
+<span id="lf-status" role="status" aria-live="polite" style="font-size: 14px; color: #444444">Te contactaremos por WhatsApp para concretar.</span>
+</form>
 </div>
 
 <!-- EL PROGRAMA -->
@@ -426,8 +430,8 @@ a{color:#000000}a:hover{color:#444444}
 <span>Tu Marca · Toledo · +34 [XXX XXX XXX]</span>
 <div style="display: flex; flex-wrap: wrap; gap: 24px">
 <a href="#top" style="color: #555555">Aviso legal</a>
-<a href="#top" style="color: #555555">Privacidad</a>
-<a href="#top" style="color: #555555">Cookies</a>
+<a href="privacidad.html" style="color: #555555">Privacidad</a>
+<a href="privacidad.html#cookies" style="color: #555555">Cookies</a>
 </div>
 </div>
 
@@ -458,6 +462,60 @@ a{color:#000000}a:hover{color:#444444}
   }
   ids.forEach(function (id) { document.getElementById(id).addEventListener('input', update); });
   update();
+})();
+</script>
+
+<script>
+/* ── Formulario de leads → Google Sheets (ver SETUP.md) ── */
+(function () {
+  var LEADS_ENDPOINT = 'PEGA_AQUI_LA_URL_DEL_WEB_APP'; // termina en /exec
+  var form = document.getElementById('lead-form');
+  if (!form) return;
+  var btn = document.getElementById('lf-submit');
+  var status = document.getElementById('lf-status');
+  var started = Date.now();
+  var label = btn.textContent;
+
+  function say(msg, color) { status.textContent = msg; status.style.color = color || '#444444'; }
+  function source() {
+    var q = new URLSearchParams(location.search);
+    var utm = q.get('utm_source');
+    if (utm) return utm + (q.get('utm_campaign') ? ' / ' + q.get('utm_campaign') : '');
+    try { return document.referrer ? new URL(document.referrer).hostname : 'directo'; } catch (e) { return 'directo'; }
+  }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var biz = form.biz.value.trim();
+    var digits = form.phone.value.replace(/\D/g, '');
+    if (!biz) { say('Escribe el nombre de la clínica.', '#B00020'); form.biz.focus(); return; }
+    if (digits.length < 9 || digits.length > 15) { say('Revisa el número de WhatsApp (9 cifras).', '#B00020'); form.phone.focus(); return; }
+    if (!form.consent.checked) { say('Marca la casilla de privacidad para poder escribirte.', '#B00020'); return; }
+
+    var body = new URLSearchParams({
+      biz: biz,
+      phone: form.phone.value,
+      volume: form.volume.value,
+      consent: 'yes',
+      website: form.website.value,
+      elapsed_ms: String(Date.now() - started),
+      source: source(),
+      page: location.origin + location.pathname
+    });
+    btn.disabled = true; btn.textContent = 'Enviando…'; btn.style.opacity = '0.6';
+    fetch(LEADS_ENDPOINT, { method: 'POST', body: body })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (!res.ok) throw new Error(res.error || 'error');
+        form.reset();
+        btn.textContent = '¡Recibido!';
+        say('¡Gracias! Te contactaremos por WhatsApp.', '#1B7F3B');
+      })
+      .catch(function () {
+        btn.disabled = false; btn.textContent = label; btn.style.opacity = '1';
+        say('No se pudo enviar. Inténtalo de nuevo o escríbenos por WhatsApp con el botón verde.', '#B00020');
+      });
+  });
 })();
 </script>
 
