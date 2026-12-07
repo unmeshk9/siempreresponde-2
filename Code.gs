@@ -10,7 +10,7 @@
  */
 
 // ── Ajustes ─────────────────────────────────────────────
-const BRAND = 'Tu Marca';          // cámbialo cuando elijáis nombre
+const BRAND = 'Siempre Responde';
 const SENDER_NAME = 'Laura';       // quien escribe al lead por WhatsApp
 const SHEET_NAME = 'Leads';
 const MAX_LEADS_PER_HOUR = 30;     // freno contra avalanchas de spam

@@ -5,7 +5,7 @@ Files:
 - `index.html`: the v5 landing page with the form connected.
 
 ## 1. Create the Sheet and the script (5 min)
-1. Go to sheets.google.com and create a blank sheet named **Leads – Landing**.
+1. Signed in as **contact.siempreresponde@gmail.com**, go to sheets.google.com and create a blank sheet named **Leads – Landing**. Lead alerts go to the account that creates it.
 2. In the menu, open **Extensions → Apps Script**.
 3. Delete the sample code, paste all of `Code.gs` and save (💾).
 4. In the function dropdown, choose **setup** and press **▶ Run**.
@@ -23,6 +23,13 @@ Files:
 2. Replace it with your `/exec` URL and save.
 3. Open the page, fill in the form with your own number, wait a few seconds, and send it. A new row appears in the Sheet and the alert email arrives.
 
+## 4. Publish on GitHub Pages
+1. Put `index.html` and `privacidad.html` in the **root** of your repository, next to each other. `Code.gs` and `SETUP.md` don't need to go in the repo.
+2. Commit and push. The site updates in about a minute at `https://<your-user>.github.io/<repo>/`.
+3. Open the live page and send one test lead from your phone.
+
+On the free plan, GitHub Pages only works with **public** repositories, so anyone can read the code. That's fine: the `/exec` URL in the page is meant to be public, and there are no passwords or keys in these files. Never commit the demo bot's `.env`.
+
 ## If you edit Code.gs later
 Saving is not enough. Go to **Deploy → Manage deployments → ✏️ → Version: New version → Deploy**. This keeps the same URL.
 
@@ -38,7 +45,7 @@ Saving is not enough. Go to **Deploy → Manage deployments → ✏️ → Versi
 - **Follow-up:** use the **Estado** column (Nuevo → Contactado → Auditoría → Cliente / Descartado) for your pipeline.
 - **GDPR:** `privacidad.html` is the privacy page. The form and footer already link to it.
   - Upload it next to `index.html`.
-  - Fill in the placeholders in [brackets]: NIF, address, contact email, phone, web host.
+  - Fill in the two placeholders left in [brackets]: your NIF and postal address.
   - Turn on 2-step verification on the Google account (the policy says you do).
   - Share the Sheet only with Unmesh.
   - Delete leads that don't become clients after 12 months (the policy promises it).
